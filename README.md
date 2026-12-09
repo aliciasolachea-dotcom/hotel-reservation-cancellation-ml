@@ -12,16 +12,6 @@ In this project, I built a machine learning pipeline to predict hotel reservatio
 
 ---
 
-# Hotel Reservation Cancellation Prediction
-
-DATA 3402 - Python for Data Science II
-
-This project compares Logistic Regression, Random Forest, and HistGradientBoosting models to predict hotel reservation cancellations using data from the [Kaggle Reservation Cancellation Competition](https://www.kaggle.com/competitions/playground-series-s3e7/submissions).
-
-## Overview
-
-Tuned HistGradientBoosting with engineered domain features achieved the best validation ROC-AUC of 0.89586 compared to the Logistic Regression baseline of 0.84973. The goal of this project was to predict hotel reservation cancellations using booking details and customer characteristics. I explored and preprocessed the data before comparing Logistic Regression, Random Forest, and HistGradientBoosting models, followed by feature engineering and hyperparameter tuning. When retrained on the full dataset, the selected model received public and private Kaggle ROC-AUC scores of 0.90508 and 0.89870, respectively.
-
 ## Summary of Work Done
 
 ### Data
@@ -67,8 +57,6 @@ Pearson correlation analysis against `booking_status` revealed clear behavioral 
 - Longer `lead_time` and higher `avg_price_per_room` had the strongest positive correlation with cancellations.
 - Higher `no_of_special_requests` and `repeated_guest` status strongly correlated with guests keeping their reservations.
 
-![Feature Correlation with Booking Cancellation](feature_correlation.png)
-
 ## Problem Formulation
 
 The problem is a binary classification task.
@@ -112,8 +100,6 @@ ROC-AUC was used as the primary evaluation metric because it measures how well t
 
 Tuned HistGradientBoosting with domain features was selected because it achieved the highest validation ROC-AUC of 0.89586 and a 5-fold cross-validation ROC-AUC of 0.89387.
 
-![Validation ROC Curve](roc_curve.png)
-
 The ROC curve shows strong separation above the random-guessing diagonal across all classification thresholds.
 
 ## Kaggle Submission
@@ -127,7 +113,6 @@ After evaluating the selected Tuned HistGradientBoosting model, I retrained it u
 
 Both scores were consistent with the validation ROC-AUC of 0.89586, indicating that the model generalizes well to unseen data.
 
-[Kaggle Competition Submissions](https://www.kaggle.com/competitions/playground-series-s3e7/submissions)
 
 ## Conclusion
 
@@ -146,18 +131,6 @@ Engineering domain features around stay length, total booking cost, and prior ca
 - `roc_curve.png` : Validation ROC curve for the tuned HistGradientBoosting model.
 - `.gitignore` : Files excluded from the GitHub repository.
 
-## Software Setup
-
-The project was developed using Python and Jupyter Notebook.
-
-Required libraries:
-
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Jupyter Notebook
 
 ## References
 
