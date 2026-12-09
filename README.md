@@ -91,14 +91,6 @@ Lead time, average room price, number of special requests, and repeat guest stat
 
 Engineering domain features around stay length, total booking cost, and prior cancellation ratio combined with 5-fold cross-validated tuning produced the strongest generalization on both validation and Kaggle test sets.
 
-## Repository Overview
-
-- `README.md` : Project overview, methodology, and results.
-- `kaggle project alicia solache.ipynb` : Data loading, exploration, preprocessing, model training, tuning, and submission generation.
-- `submission.csv` : Final predicted probabilities submitted to Kaggle.
-- `feature_correlation.png` : Pearson correlation bar chart of features against `booking_status`.
-- `roc_curve.png` : Validation ROC curve for the tuned HistGradientBoosting model.
-- `.gitignore` : Files excluded from the GitHub repository.
 
 
 ## References
