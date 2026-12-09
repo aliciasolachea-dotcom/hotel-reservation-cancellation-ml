@@ -12,33 +12,6 @@ In this project, I built a machine learning pipeline to predict hotel reservatio
 
 ---
 
-## Summary of Work Done
-
-### Data
-
-The dataset was obtained from the [Kaggle Reservation Cancellation Competition](https://www.kaggle.com/competitions/playground-series-s3e7/submissions). The data is provided in CSV format.
-
-- Labeled observations: 42,100
-- Kaggle test observations: 28,068
-- Predictor features: 17
-- Numerical features: 13
-- Categorical features: 4
-- Target variable: `booking_status`
-
-The target has two classes:
-
-| Class | Observations | Percentage |
-| :---: | :---: | :---: |
-| 0 | 25,596 | 60.80% |
-| 1 | 16,504 | 39.20% |
-
-The labeled dataset was divided using stratified sampling with a random seed of 42 to maintain similar class proportions across the training and validation subsets.
-
-| Subset | Observations | Percentage |
-| :--- | :---: | :---: |
-| Training | 33,680 | 80% |
-| Validation | 8,420 | 20% |
-
 The full data exploration and modeling workflow is available in [kaggle project alicia solache.ipynb](kaggle%20project%20alicia%20solache.ipynb).
 
 ### Data Cleaning and Preprocessing
