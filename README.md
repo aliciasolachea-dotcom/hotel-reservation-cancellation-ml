@@ -19,7 +19,13 @@ In this project, I built a machine learning pipeline to predict hotel reservatio
 - **Target Distribution:** `0` = Not Canceled (`~61%`), `1` = Canceled (`~39%`)
 - **Missing Values:** `0` null values across both datasets
 
-### Key Predictive Features
+## phase 1: Data Loading & Dataset Overview
+- **Source:** Kaggle Playground Series S3E7 (`train.csv`, `test.csv`, `sample_submission.csv`)
+- **Training Set:** `42,100` reservations × `19` columns (`id`, 17 predictive features, `booking_status`)
+- **Test Set:** `28,068` reservations × `18` columns
+- **Target Variable:** `booking_status` (`0` = Not Canceled ~61%, `1` = Canceled ~39%)
+- **Data Quality:** `0` missing values across both train and test sets
+
 | Feature | Type | Description |
 | :--- | :--- | :--- |
 | `lead_time` | Numerical | Days elapsed between booking date and arrival date |
@@ -31,47 +37,51 @@ In this project, I built a machine learning pipeline to predict hotel reservatio
 
 ---
 
-## Exploratory Data Analysis (EDA)
-Key behavioral patterns discovered during visual and statistical exploration:
-- **Lead Time:** Reservations booked months in advance have a dramatically higher cancellation rate than short-notice bookings.
-- **Special Requests:** Guests who submit at least one special request (`no_of_special_requests >= 1`) cancel far less often than guests with zero requests.
-- **Repeat Loyalty:** Returning guests (`repeated_guest == 1`) exhibit an almost zero cancellation rate compared to first-time guests.
-- **Room Rate & Channel:** Higher `avg_price_per_room` and online travel agency bookings show elevated cancellation risk.
+## phase 2: Exploratory Data Analysis (EDA)
+To understand which booking attributes drive cancellations, I computed Pearson correlations against `booking_status` across all 17 features:
+- **Positive Drivers (Higher Cancellation Risk):** Longer `lead_time` and higher `avg_price_per_room` showed the strongest positive correlation with cancellations.
+- **Negative Drivers (Lower Cancellation Risk):** Higher `no_of_special_requests` and being a `repeated_guest` strongly correlated with guests keeping their reservations.
 
 ---
 
-## Preprocessing & Feature Engineering
-1. **Data Splitting:** Stratified 80/20 train-validation split (`random_state=42`) to preserve target class balance and prevent data leakage.
-2. **Scikit-Learn Pipeline:** Built a `ColumnTransformer` combining `StandardScaler` for continuous features and `OneHotEncoder(handle_unknown='ignore')` for nominal categorical codes (`type_of_meal_plan`, `room_type_reserved`, `market_segment_type`, `arrival_month`).
-3. **Engineered Domain Features:**
-   - `total_nights` = `no_of_week_nights` + `no_of_weekend_nights`
-   - `total_guests` = `no_of_adults` + `no_of_children`
-   - `total_booking_cost` = `avg_price_per_room` × `total_nights`
-   - `lead_time_per_night` = `lead_time` / (`total_nights` + 1)
-   - `prev_cancel_ratio` = ratio of past cancellations to total prior bookings
-4. **Hyperparameter Optimization:** 5-fold `StratifiedKFold` `RandomizedSearchCV` optimizing `roc_auc` over `learning_rate`, `max_iter`, `max_leaf_nodes`, `min_samples_leaf`, and `l2_regularization`.
+## phase 3: Data Preprocessing & Validation Split
+- **Feature & Target Separation:** Dropped `id` and isolated `booking_status` as the binary target (`y`).
+- **Stratified Train/Validation Split:** Split the training data 80/20 (`33,680` training rows, `8,420` validation rows) using `stratify=y` and `random_state=42` prior to fitting any transformers to prevent data leakage.
+- **Scikit-Learn `ColumnTransformer`:**
+  - `StandardScaler()` applied to numerical features.
+  - `OneHotEncoder(handle_unknown='ignore')` applied to integer-encoded categorical features (`type_of_meal_plan`, `room_type_reserved`, `market_segment_type`, `arrival_month`).
 
 ---
 
-## Model Comparison & Results
-All models were benchmarked on the exact same stratified validation split using **ROC-AUC** (`predict_proba()[:, 1]`):
+## phase 4: Baseline & Model Exploration
+All models were trained inside a unified `Pipeline` and evaluated on the exact same validation set using **ROC-AUC** (`roc_auc_score` on `predict_proba()[:, 1]`):
 
-| Model | Validation ROC-AUC | Kaggle Leaderboard ROC-AUC | Notes |
+| Model | Validation ROC-AUC | Training Time | Notes |
 | :--- | :---: | :---: | :--- |
-| Logistic Regression (Baseline) | `0.84973` | — | Linear baseline with scaled features |
-| Random Forest | `0.88577` | — | 200 trees (`max_depth=12`) |
-| HistGradientBoosting (Default) | `0.89563` | — | Gradient boosting baseline |
-| **HistGradientBoosting (Tuned + FE)** | **`0.89586`** | **`0.90508` Public** (`0.89870` Private) | Best model retrained on 100% of training data |
-
-### Key Takeaways
-- Switching from a linear model (`0.84973`) to gradient boosted trees (`0.89586`) boosted validation ROC-AUC by **+0.04613**, capturing non-linear relationships across lead time, room pricing, and special requests.
-- Retraining the tuned pipeline on the full training set achieved **`0.90508` Public ROC-AUC** (`0.89870` Private ROC-AUC) on Kaggle.
+| **HistGradientBoosting** | **`0.89563`** | `0.83s` | Strongest out-of-the-box model |
+| Random Forest | `0.88577` | `1.11s` | 200 trees (`max_depth=12`) |
+| Logistic Regression (Baseline) | `0.84973` | `1.44s` | Linear baseline with scaled features |
 
 ---
 
-## Repository Structure
-```text
-├── kaggle project alicia solache.ipynb   # Full EDA, preprocessing, modeling, and evaluation notebook
-├── submission.csv                        # Final test probability predictions submitted to Kaggle
-├── .gitignore                            # Python ignore rules
-└── README.md                             # Project documentation and results
+## phase 5: Feature Engineering & Hyperparameter Tuning
+To push performance further, I created five domain-specific features and tuned `HistGradientBoostingClassifier` using 5-fold `StratifiedKFold` `RandomizedSearchCV` (`n_iter=15`, `scoring='roc_auc'`):
+- **Engineered Features:**
+  - `total_nights` = `no_of_week_nights` + `no_of_weekend_nights`
+  - `total_guests` = `no_of_adults` + `no_of_children`
+  - `total_booking_cost` = `avg_price_per_room` × `total_nights`
+  - `lead_time_per_night` = `lead_time` / (`total_nights` + 1)
+  - `prev_cancel_ratio` = ratio of past cancellations to total previous bookings
+- **Best Hyperparameters:** `learning_rate=0.05`, `max_iter=400`, `max_leaf_nodes=63`, `min_samples_leaf=100`, `l2_regularization=5.0`
+- **Tuning Results:** Achieved a **5-fold CV ROC-AUC of `0.89387`** and improved validation ROC-AUC to **`0.89586`**.
+
+---
+
+## phase 6: Final Evaluation & Kaggle Submission
+1. **Validation ROC Curve:** Plotted `RocCurveDisplay` on the held-out validation set to verify probability ranking across all classification thresholds.
+2. **Full-Dataset Retraining:** Applied the feature engineering pipeline to 100% of `train.csv` (`42,100` rows) and refit the winning model.
+3. **Submission & Leaderboard Scores:** Exported `28,068` test probability predictions to `submission.csv` (mean predicted cancellation probability: `0.3894`) and submitted via the Kaggle API, achieving:
+   - **Public Leaderboard ROC-AUC:** **`0.90508`**
+   - **Private Leaderboard ROC-AUC:** **`0.89870`**
+
+---
