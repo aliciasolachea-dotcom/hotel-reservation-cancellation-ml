@@ -26,7 +26,7 @@ Pearson correlation analysis against `booking_status` revealed clear behavioral 
 - Longer `lead_time` and higher `avg_price_per_room` had the strongest positive correlation with cancellations.
 - Higher `no_of_special_requests` and `repeated_guest` status strongly correlated with guests keeping their reservations.
 
-## Problem Formulation
+## Problem 
 
 The problem is a binary classification task.
 
