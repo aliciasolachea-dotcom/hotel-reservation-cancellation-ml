@@ -21,7 +21,7 @@ An end-to-end machine learning classification pipeline built to predict whether 
 ---
 
 ## Project Overview
-Unexpected booking cancellations disrupt hotel revenue forecasting, room inventory management, and staffing. The goal of this project is to estimate the **probability of cancellation** for each reservation using historical booking attributes, evaluated under the competition's **ROC-AUC** metric.
+In this project, I built a machine learning pipeline to predict hotel reservation cancellations using booking details and guest history from Kaggle Playground Series S3E7. After exploring the data and engineering a few domain features, I tested Logistic Regression, Random Forest, and HistGradientBoosting models. My tuned HistGradientBoosting model came out on top with a **0.89586** validation ROC-AUC (up from the **0.84973** baseline) and earned **0.90508** public and **0.89870** private ROC-AUC scores on Kaggle.
 
 ---
 
