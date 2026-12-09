@@ -1,9 +1,8 @@
 # Hotel Reservation Cancellation Prediction
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
-![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.x-F7931E?logo=scikit-learn&logoColor=white)
-![Kaggle](https://img.shields.io/badge/Kaggle-Playground%20S3E7-20BEFF?logo=kaggle&logoColor=white)
-An end-to-end machine learning classification pipeline built to predict whether a hotel reservation will be canceled (`booking_status`), created for the [Kaggle Playground Series — Season 3, Episode 7](https://www.kaggle.com/competitions/playground-series-s3e7) competition.
----
+
+DATA 3402 - 001
+
+This project compares Logistic Regression, Random Forest, and HistGradientBoosting models to predict hotel reservation cancellations using data from the [Kaggle Reservation Cancellation Competition](https://www.kaggle.com/competitions/playground-series-s3e7/submissions).
 
 
 ---
