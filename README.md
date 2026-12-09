@@ -41,6 +41,12 @@ In this project, I built a machine learning pipeline to predict hotel reservatio
 To understand which booking attributes drive cancellations, I computed Pearson correlations against `booking_status` across all 17 features:
 - **Positive Drivers (Higher Cancellation Risk):** Longer `lead_time` and higher `avg_price_per_room` showed the strongest positive correlation with cancellations.
 - **Negative Drivers (Lower Cancellation Risk):** Higher `no_of_special_requests` and being a `repeated_guest` strongly correlated with guests keeping their reservations.
+- ## phase 2: Exploratory Data Analysis (EDA)
+To understand which booking attributes drive cancellations, I computed Pearson correlations against `booking_status` across all 17 features:
+- **Positive Drivers (Higher Cancellation Risk):** Longer `lead_time` and higher `avg_price_per_room` showed the strongest positive correlation with cancellations.
+- **Negative Drivers (Lower Cancellation Risk):** Higher `no_of_special_requests` and being a `repeated_guest` strongly correlated with guests keeping their reservations.
+
+![Feature Correlation with Booking Cancellation](feature_correlation.png)
 
 ---
 
