@@ -96,7 +96,6 @@ Engineering domain features around stay length, total booking cost, and prior ca
 ## References
 
 - [Kaggle Reservation Cancellation Competition](https://www.kaggle.com/competitions/playground-series-s3e7/submissions)
-- References
 - [Scikit-learn Documentation](https://scikit-learn.org/stable/)
 - [Pandas Documentation](https://pandas.pydata.org/docs/)
 - [Matplotlib Documentation](https://matplotlib.org/stable/)
