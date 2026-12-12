@@ -87,7 +87,7 @@ Both scores were consistent with the validation ROC-AUC of 0.89586, indicating t
 
 Gradient boosted trees outperformed both Logistic Regression and Random Forest in terms of ROC-AUC.
 
-Lead time, average room price, number of special requests, and repeat guest status were the strongest predictors of reservation cancellations.
+In exploratory correlation analysis, lead time, average room price, number of special requests, and repeat guest status showed the strongest associations with reservation cancellations.
 
 Engineering domain features around stay length, total booking cost, and prior cancellation ratio combined with 5-fold cross-validated tuning produced the strongest generalization on both validation and Kaggle test sets.
 
@@ -96,6 +96,14 @@ Engineering domain features around stay length, total booking cost, and prior ca
 ## References
 
 - [Kaggle Reservation Cancellation Competition](https://www.kaggle.com/competitions/playground-series-s3e7/submissions)
+- References
+Kaggle Reservation Cancellation Competition
+
+Scikit-learn Documentation
+
+Pandas Documentation
+
+Matplotlib Documentation
 - [Scikit-learn Documentation](https://scikit-learn.org/stable/)
 - [Pandas Documentation](https://pandas.pydata.org/docs/)
 - [Matplotlib Documentation](https://matplotlib.org/stable/)
